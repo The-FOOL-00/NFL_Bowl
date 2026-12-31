@@ -1,7 +1,7 @@
 # Quantifying the Arc: Pass-Rush Cornering Bend from 10 Hz Combine Tracking and Rookie NFL Performance
 
 **Competition**: NFL Big Data Bowl 2027 | **Track**: Open Track (University Track eligibility pending)
-**Public Kaggle Notebook**: [https://www.kaggle.com/code/thefool00/quantifying-the-arc] | **Code & data chunks**: https://github.com/The-FOOL-00/NFL_Bowl
+**Public Kaggle Notebook**: [https://www.kaggle.com/code/thefool00/quantifying-the-arc] | **Code**: https://github.com/The-FOOL-00/NFL_Bowl
 
 ---
 
@@ -106,4 +106,4 @@ Peak centripetal acceleration from 10 Hz Combine tracking captures cornering var
 
 ---
 
-*Reproducibility: all models, figures, and checks execute from raw competition data in the attached public notebook ([https://www.kaggle.com/code/thefool00/quantifying-the-arc]); the full 2.2 GB dataset is versioned as verified chunks in the linked GitHub repository with SHA-256-checked reassembly (`reassemble_data.py`).*
+*Reproducibility: all models, figures, and checks execute from raw competition data in the attached public notebook ([https://www.kaggle.com/code/thefool00/quantifying-the-arc]); the analysis code is in the linked GitHub repository. Competition data (CC BY-NC 4.0) is not redistributed; it can be downloaded from the Kaggle competition page. AI assistance: code and writeup were developed with AI coding agents; every reported number was verified by independent re-execution of the full pipeline, locally and on Kaggle.*
