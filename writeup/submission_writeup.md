@@ -9,7 +9,7 @@
 
 NFL front offices anchor prospect evaluation to linear stopwatches (40-yard dash, 10-yard split), yet edge rushers rarely win linearly: their core demand is turning the perimeter and flattening toward the quarterback — the movement scouts call **"bend."** Traditional 3-cone drills measure stop-and-start reversal, and **63.6% of edge prospects had no recorded 3-cone result**, leaving cornering ability unmeasured for most of the draft class.
 
-We extract **Peak Bend** — peak centripetal acceleration, $a_{c,\max} = \max_t [v(t)^2 \kappa(t)]$ — from 10 Hz optical tracking of the Combine's "Run the Hoop" drill (92.4% drill coverage), applying classical Frenet-Serret differential geometry, and link it to rookie regular-season quick-pressure rate (<2.5 s; 4,723 verified pass-rush opportunities, 158 quick pressures, N=29 complete cases).
+We extract **Peak Bend** — peak centripetal acceleration, $a_{c,\max} = \max_t [v(t)^2 \kappa(t)]$ — from 10 Hz optical tracking of the Combine's "Run the Hoop" drill (92.4% drill coverage), and link it to rookie regular-season quick-pressure rate (<2.5 s; 4,723 verified pass-rush opportunities, 158 quick pressures, N=29 complete cases).
 
 **Headline finding.** The Peak Bend coefficient is **positive under every specification tested** ($\beta$ from +0.0069 to +0.0114 across eight pipeline variants), but its magnitude, significance, and out-of-sample value depend strongly on the **smoothing bandwidth** used to differentiate the tracking coordinates. Under the pre-specified primary specification (7-frame Savitzky-Golay window, direct polynomial derivatives), the association is positive but inconclusive ($\Delta R^2$ = +0.085, p = 0.115). Under wider windows — introduced post-hoc and reported strictly as sensitivity analyses — the association strengthens monotonically (11-frame: $\Delta R^2$ = +0.162, p = 0.026, held-out error +5.2% better than baseline). We report the full specification frontier rather than selecting a window after seeing results.
 
@@ -59,7 +59,7 @@ Stopwatches and cornering measure different things: 10-yard split correlates wit
 
 *Table 2: Primary model. Predictors standardized; outcome on the quick-pressure-rate scale (+0.77 percentage points per 1 SD of Peak Bend).*
 
-Robustness at the primary specification: HC3 $t_{24}$ = 1.127, p = 0.271; grouped-binomial OR = 1.061 (p = 0.472), quasi-binomial ($\hat\phi$ = 1.90) p = 0.607; opportunity-weighted WLS $\beta$ = +0.0024 (p = 0.531); excluding Day-3 outlier Javon Solomon attenuates $\beta$ to +0.0033 (p = 0.467); pooled leave-one-draft-year-out (LODYO) error is 5.05% worse than baseline (2023 −3.2%, 2024 −10.2%, 2025 +13.0%).
+Robustness at the primary specification: HC3 $t_{24}$ = 1.127, p = 0.271; grouped-binomial OR = 1.061 (p = 0.472), quasi-binomial ($\hat\phi$ = 1.90) p = 0.607; opportunity-weighted WLS $\beta$ = +0.0024 (p = 0.531); excluding Day-3 outlier Javon Solomon attenuates $\beta$ to +0.0033 (p = 0.467); pooled leave-one-draft-year-out (LODYO) error is 5.05% worse than baseline (2023 −3.2%, 2024 −10.2%, 2025 +13.0%). Under weakly informative priors, the posterior probability that the Peak Bend coefficient is positive is **94.8%** (95% credible interval −0.0017 to +0.0167) — the highest of any predictor in the model (10-yard split 21%, weight 33%, draft pick 31%).
 
 > **Figure 3**: *Standardized effects with 95% CIs from the primary model: Peak Bend (orange) against stopwatch speed, weight, and draft pick.*
 
@@ -82,7 +82,19 @@ A coordinate-smoothing + central-difference variant at w=11 yields $\Delta R^2$ 
 
 > **Figure 4**: *Explained-variance gain (left) and held-out error change (right) across smoothing windows; navy = pre-specified primary w=7, gray = post-hoc sensitivity windows.*
 
-## 7. Additional Robustness and Limitations
+## 7. Tracking-to-Tracking Translation (Exploratory)
+
+As a post-hoc extension, we applied the identical primary-spec kinematics to 11,204 rookie regular-season pass-rush snaps from game tracking (Candidate 2A denominator; 277 quick pressures), asking whether Combine bend travels into game movement and produces quick pressure.
+
+**Translation.** Across the N = 71 players with Combine bend and ≥ 20 tracked rushes, Combine Peak Bend correlates with in-game bend (mean per-snap peak centripetal acceleration) at ρ = 0.375 (p = 0.001) unconditionally and **ρ = 0.269 (p = 0.029)** after controlling for weight, draft pick, position group, and draft year — a significant tracking-to-tracking link. A w = 9 variant gives ρ = 0.310 (p = 0.008); in-game rankings are stable across windows (ρ = 0.977).
+
+**Mechanism.** At snap level, sharper cornering is strongly associated with quick pressure: odds ratio 1.88 per 1 SD of snap peak centripetal acceleration (p < 10⁻⁴³, cluster-robust by player; rate rises 0.71% → 5.39% across quartiles). This is descriptive (same-play measurement) but confirms the metric captures the movement that beats blockers quickly.
+
+**What does not hold.** Player-level in-game bend does not significantly predict quick-pressure rate (p = 0.28), and mediation analysis (Combine bend → in-game bend → quick pressure) is not established (indirect-effect 95% CI crosses zero). We report the chain as supportive translation evidence, not a validated pathway.
+
+> **Figure 6**: *Translation chain: Combine vs. in-game bend (left), quick-pressure rate by cornering quartile (center), in-game bend stability across windows (right).*
+
+## 8. Additional Robustness and Limitations
 
 - **Full qualified cohort (N=40, no split control):** $\Delta R^2$ = +0.104, OLS p = 0.033, but HC3 p = 0.128 and WLS p = 0.202 — nominally significant only.
 - **Predeclared opportunity-threshold sensitivity (M_i ≥ 10–50):** slopes stay positive and stable ($\beta$ ∈ [+0.005, +0.009]) across all seven thresholds, but no threshold reaches significance under the primary window (p ∈ [0.08, 0.31]) — the association is not an artifact of the M_i ≥ 20 cutoff.
@@ -92,7 +104,7 @@ A coordinate-smoothing + central-difference variant at w=11 yields $\Delta R^2$ 
 - **Small sample:** N=29 complete cases (11 qualified prospects lack electronic splits).
 - **Repeatability unresolved:** only 10 prospects repeated the drill; test-retest r = 0.49 (95% CI [−0.20, +0.85]).
 
-## 8. Front-Office Applications
+## 9. Front-Office Applications
 
 1. **Pre-draft trait screening.** With 63.6% of edge prospects lacking 3-cone times, Peak Bend offers objective cornering evaluation for 92.4% of prospects: high-bend Day-3 targets (Cedric Johnson, Rd 6, 8.09 yd/s², 5.8% quick-pressure rate; Javon Solomon, Rd 5, 8.50 yd/s², 8.5%) vs. linear-only prospects (Tyler Baron, 10th-percentile bend at 6.81 yd/s², zero rookie quick pressures). Used as a film-review diagnostic, not a ranking rule.
 2. **Scheme profiling.** Wide-9 alignments reward high bend; tight-front interior roles reward linear anchor (interior linemen show no bend association, p = 0.371).
@@ -100,7 +112,7 @@ A coordinate-smoothing + central-difference variant at w=11 yields $\Delta R^2$ 
 
 > **Figure 5**: *The curvilinear scouting matrix: bend vs. speed quadrant analysis.*
 
-## 9. Conclusion
+## 10. Conclusion
 
 Peak centripetal acceleration from 10 Hz Combine tracking captures cornering variance that stopwatches miss, and its association with rookie quick-pressure production is directionally consistent across every specification we tested. Its statistical strength is bandwidth-dependent, outlier-sensitive, and not uniformly out-of-sample validated. We present it as an exploratory screening diagnostic and a transparent measurement case study — with the full specification frontier disclosed — rather than a proven scouting metric.
 
