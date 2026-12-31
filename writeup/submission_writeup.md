@@ -92,7 +92,7 @@ As a post-hoc extension, we applied the identical primary-spec kinematics to 11,
 
 **What does not hold.** Player-level in-game bend does not significantly predict quick-pressure rate (p = 0.28), and mediation analysis (Combine bend → in-game bend → quick pressure) is not established (indirect-effect 95% CI crosses zero). We report the chain as supportive translation evidence, not a validated pathway.
 
-> **Figure 6**: *Translation chain: Combine vs. in-game bend (left), quick-pressure rate by cornering quartile (center), in-game bend stability across windows (right).*
+> **Figure 5**: *Translation chain: Combine vs. in-game bend (left), quick-pressure rate by cornering quartile (center), in-game bend stability across windows (right).*
 
 ## 8. Additional Robustness and Limitations
 
@@ -110,7 +110,7 @@ As a post-hoc extension, we applied the identical primary-spec kinematics to 11,
 2. **Scheme profiling.** Wide-9 alignments reward high bend; tight-front interior roles reward linear anchor (interior linemen show no bend association, p = 0.371).
 3. **Tracking-data practice.** The bandwidth analysis gives analysts a concrete reason to report derivative-based metrics across smoothing windows rather than at a single arbitrary setting.
 
-> **Figure 5**: *The curvilinear scouting matrix: bend vs. speed quadrant analysis.*
+> **Figure 6**: *The curvilinear scouting matrix: bend vs. speed quadrant analysis.*
 
 ## 10. Conclusion
 
