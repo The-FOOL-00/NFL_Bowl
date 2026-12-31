@@ -1,0 +1,936 @@
+{
+  "metadata": {
+    "experiment": "controlled_smoothing_sensitivity_gate",
+    "audit_timestamp": "2026-10-10T12:00:00Z",
+    "lead_feature": "Peak Centripetal Acceleration (Peak Bend, a_c,max)",
+    "historically_specified_primary_window": 7,
+    "historically_specified_primary_window_elapsed_s": 0.6,
+    "historically_specified_primary_reasoning": "Explicitly frozen in validation/frozen_analysis_plan.md ('Window length: w = 7 frames') prior to outcome inspection, and adapted from Bansal (2026) 0.7s quadratic filter. Window w = 11 emerged from initial extraction code and yields the strongest empirical result, but cannot be retroactively promoted to primary without committing specification HARKing.",
+    "sampling_rate_hz": 10.0,
+    "time_delta_s": 0.1,
+    "measurement_units": {
+      "coordinates": "yards",
+      "derivatives": "yd/s and yd/s^2",
+      "curvature": "yd^-1",
+      "centripetal_acceleration": "yd/s^2"
+    },
+    "duration_audit": {
+      "recorded_attempt_duration_min_s": 6.3,
+      "recorded_attempt_duration_median_s": 7.5,
+      "recorded_attempt_duration_mean_s": 7.563865546218487,
+      "recorded_attempt_duration_max_s": 9.5,
+      "cumulative_above_threshold_min_s": 3.6,
+      "cumulative_above_threshold_median_s": 4.6000000000000005,
+      "cumulative_above_threshold_mean_s": 4.587394957983195,
+      "cumulative_above_threshold_max_s": 5.300000000000001,
+      "sampling_rate_hz": 10.0,
+      "delta_t_s": 0.1,
+      "note": "Cumulative above-threshold frame time measures the total seconds (sum of 0.1s frames) where instantaneous centripetal acceleration exceeds 3.0 yd/s^2 across the attempt. Without independent geometric segmentation of corner entry and exit line crossings, this quantity represents cumulative threshold time, not the proven duration of a single continuous manoeuvre."
+    },
+    "measurement_qc": {
+      "qc_finding": "The timestamp and trajectory-boundary diagnostics found no irregular sampling intervals or primary-window boundary maxima under the specified checks. These findings do not establish coordinate accuracy, test\u2013retest reliability, or predictive validity.",
+      "timestamp_regularity": {
+        "sampling_rate_hz": 10.0,
+        "nominal_delta_t_s": 0.1,
+        "tolerance_s": 0.001,
+        "cohort_attempts": {
+          "interval_count": 2427,
+          "exact_10hz_pct": 100.0,
+          "gaps_count_gt_0_11s": 0,
+          "short_intervals_count_lt_0_09s": 0,
+          "duplicate_timestamps_count": 0,
+          "min_delta_t_s": 0.09999999999999964,
+          "median_delta_t_s": 0.10000000000000003,
+          "max_delta_t_s": 0.10000000000000142
+        },
+        "all_attempts": {
+          "interval_count": 9001,
+          "exact_10hz_pct": 100.0,
+          "gaps_count_gt_0_11s": 0,
+          "short_intervals_count_lt_0_09s": 0,
+          "duplicate_timestamps_count": 0,
+          "min_delta_t_s": 0.09999999999999964,
+          "median_delta_t_s": 0.10000000000000003,
+          "max_delta_t_s": 0.10000000000000142
+        },
+        "total_intervals_all_attempts": 9001,
+        "total_intervals_cohort_attempts": 2427,
+        "exact_10hz_intervals_count": 9001,
+        "exact_10hz_intervals_pct": 100.0,
+        "gaps_count_gt_0_11s": 0,
+        "short_intervals_count_lt_0_09s": 0,
+        "duplicate_timestamps_count": 0,
+        "min_delta_t_s": 0.09999999999999964,
+        "median_delta_t_s": 0.10000000000000003,
+        "max_delta_t_s": 0.10000000000000142,
+        "grid_regularity_supported": true,
+        "methodological_implication": "Direct Savitzky-Golay convolution filters and finite difference operators assume a regular temporal grid. Tracking timestamps strictly exhibit regular 10 Hz sampling intervals (0.100s) across all 119 recorded attempts (9,001 intervals) and all 33 outcome-cohort attempts (2,427 intervals), with 0 gaps (>0.11s), 0 short intervals (<0.09s), and 0 duplicates (0.0s). This diagnostic establishes only that the nominal temporal sampling grid is uniform (delta_t = 0.100s), verifying the uniform-grid mathematical assumption required for standard convolution weights. It does not establish the absence of optical coordinate sensor noise, pre-logging filtering, or coordinate interpolation."
+      },
+      "trajectory_boundary_peaks": {
+        "primary_savgol_deriv": {
+          "5": {
+            "half_window_frames": 2,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.5705730832417018,
+            "median_relative_pos_all": 0.6,
+            "mean_relative_pos_cohort": 0.6467073980903351,
+            "median_relative_pos_cohort": 0.8243243243243243
+          },
+          "7": {
+            "half_window_frames": 3,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.6779518936682181,
+            "median_relative_pos_all": 0.8266666666666667,
+            "mean_relative_pos_cohort": 0.7591122250727519,
+            "median_relative_pos_cohort": 0.8356164383561644
+          },
+          "9": {
+            "half_window_frames": 4,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.7174087156932327,
+            "median_relative_pos_all": 0.8309859154929577,
+            "mean_relative_pos_cohort": 0.7652266062339912,
+            "median_relative_pos_cohort": 0.8356164383561644
+          },
+          "11": {
+            "half_window_frames": 5,
+            "boundary_peaks_all_count": 1,
+            "boundary_peaks_all_pct": 0.8403361344537815,
+            "boundary_peaks_cohort_count": 1,
+            "boundary_peaks_cohort_pct": 3.0303030303030303,
+            "mean_relative_pos_all": 0.7631770198617291,
+            "median_relative_pos_all": 0.8378378378378378,
+            "mean_relative_pos_cohort": 0.7955542149359712,
+            "median_relative_pos_cohort": 0.8356164383561644
+          }
+        },
+        "sensitivity_gradient": {
+          "5": {
+            "half_window_frames": 2,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.568093578670108,
+            "median_relative_pos_all": 0.6,
+            "mean_relative_pos_cohort": 0.648484430582632,
+            "median_relative_pos_cohort": 0.8227848101265823
+          },
+          "7": {
+            "half_window_frames": 3,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.6591288911816005,
+            "median_relative_pos_all": 0.8243243243243243,
+            "mean_relative_pos_cohort": 0.7457196552369311,
+            "median_relative_pos_cohort": 0.8333333333333334
+          },
+          "9": {
+            "half_window_frames": 4,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.6743683037272866,
+            "median_relative_pos_all": 0.8243243243243243,
+            "mean_relative_pos_cohort": 0.7408813192946467,
+            "median_relative_pos_cohort": 0.8354430379746836
+          },
+          "11": {
+            "half_window_frames": 5,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.7261675633398715,
+            "median_relative_pos_all": 0.8333333333333334,
+            "mean_relative_pos_cohort": 0.7659195433834914,
+            "median_relative_pos_cohort": 0.8356164383561644
+          }
+        },
+        "assessment": "Under the pre-specified seven-frame specification (w=7, half-window = 3 frames), exactly 0 out of 119 attempts (0.0%) and 0 out of 33 cohort attempts (0.0%) had maximum centripetal acceleration within the defined 3-frame boundary regions. Maxima occurred at a median relative trajectory position of 82.7% overall (83.6% in cohort attempts). The timestamp and trajectory-boundary diagnostics found no irregular sampling intervals or primary-window boundary maxima under the specified checks. These findings do not establish coordinate accuracy, test\u2013retest reliability, or predictive validity."
+      }
+    },
+    "cohort_census": {
+      "sample_size": 29,
+      "recorded_drill_attempts": 119,
+      "usable_drill_attempts": 119,
+      "unique_defensive_prospects": 109,
+      "repeated_prospects_total": 10,
+      "repeated_prospects_in_cohort": 4,
+      "repeated_cohort_prospects": [
+        "Jared Verse",
+        "Austin Booker",
+        "Cedric Johnson",
+        "Tyrion Ingram-Dawkins"
+      ],
+      "cohort_pass_rush_opps": 4723,
+      "cohort_quick_pressures": 158,
+      "denominator_specification": "Candidate 2A: Pass Plays Excluding Explicit Coverage Drops"
+    },
+    "decision": "REVISE"
+  },
+  "results_by_method": {
+    "primary_savgol_deriv": {
+      "method_name": "Historically Pre-Specified Primary Method: Direct Savitzky-Golay Polynomial Derivatives (savgol_filter deriv=1/2 with v >= 1.5 yd/s speed mask)",
+      "window_results": {
+        "5": {
+          "window_frames": 5,
+          "sample_count": 5,
+          "elapsed_time_s": 0.4,
+          "span_label": "0.40s (5 samples)",
+          "sample_size": 29,
+          "baseline_r2": 0.1497942122908965,
+          "augmented_r2": 0.2278192856853435,
+          "delta_r2": 0.07802507339444698,
+          "partial_f_stat": 2.425082272520548,
+          "partial_f_pvalue": 0.13249692668996496,
+          "standardized_beta": 0.0073510562605734325,
+          "ols_se": 0.004720483763006481,
+          "ols_t": 1.557267566130031,
+          "ols_pvalue": 0.13249692668996482,
+          "ols_ci_95": [
+            -0.0023915433880840886,
+            0.017093655909230954
+          ],
+          "hc3_se": 0.00684100175914629,
+          "hc3_t": 1.074558452019868,
+          "hc3_pvalue": 0.2932575278957172,
+          "hc3_ci_95": [
+            -0.006768077430223382,
+            0.021470189951370247
+          ],
+          "grouped_binomial_or": 1.111879615259329,
+          "grouped_binomial_pvalue": 0.23311270610158275,
+          "grouped_binomial_or_ci_95": [
+            0.9340051317144642,
+            1.3236290003673954
+          ],
+          "pearson_overdispersion_phi": 1.852612810219507,
+          "quasi_binomial_se": 0.12105887210660018,
+          "quasi_binomial_t": 0.8760360018522931,
+          "quasi_binomial_pvalue": 0.3896945271552048,
+          "quasi_binomial_or_ci_95": [
+            0.8660598155733721,
+            1.4274721636989485
+          ],
+          "solomon_excluded": {
+            "sample_size": 28,
+            "baseline_r2": 0.213344522229016,
+            "augmented_r2": 0.23070430263776032,
+            "delta_r2": 0.017359780408744308,
+            "beta": 0.0031350445807475234,
+            "se": 0.004351653836618691,
+            "t": 0.7204260031821618,
+            "p": 0.4785213209248296
+          },
+          "lodyo_validation": {
+            "yearly_folds": {
+              "2023": {
+                "n_test": 10,
+                "rmse_baseline": 0.022861922749274084,
+                "rmse_augmented": 0.025799921891971524,
+                "lift_pct": -12.851058832270468
+              },
+              "2024": {
+                "n_test": 12,
+                "rmse_baseline": 0.03279445318758788,
+                "rmse_augmented": 0.036966523353305816,
+                "lift_pct": -12.721877513411295
+              },
+              "2025": {
+                "n_test": 7,
+                "rmse_baseline": 0.022500614311127206,
+                "rmse_augmented": 0.019948068049816216,
+                "lift_pct": 11.344340318960455
+              }
+            },
+            "pooled_predictions_count": 29,
+            "pooled_rmse_baseline": 0.027339710002156955,
+            "pooled_rmse_augmented": 0.029850272230448727,
+            "pooled_rmse_lift_pct": -9.182841471594628
+          },
+          "boundary_peak_qc": {
+            "half_window_frames": 2,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.5705730832417018,
+            "median_relative_pos_all": 0.6,
+            "mean_relative_pos_cohort": 0.6467073980903351,
+            "median_relative_pos_cohort": 0.8243243243243243
+          }
+        },
+        "7": {
+          "window_frames": 7,
+          "sample_count": 7,
+          "elapsed_time_s": 0.6,
+          "span_label": "0.60s (7 samples, Frozen Primary Benchmark)",
+          "sample_size": 29,
+          "baseline_r2": 0.1497942122908965,
+          "augmented_r2": 0.2352105219519558,
+          "delta_r2": 0.08541630966105929,
+          "partial_f_stat": 2.6804650046932834,
+          "partial_f_pvalue": 0.11463304353398553,
+          "standardized_beta": 0.0077382276685675835,
+          "ols_se": 0.004726464848042267,
+          "ols_t": 1.6372125716269335,
+          "ols_pvalue": 0.11463304353398597,
+          "ols_ci_95": [
+            -0.002016716332892271,
+            0.017493171670027438
+          ],
+          "hc3_se": 0.006866551471619432,
+          "hc3_t": 1.1269452651088294,
+          "hc3_pvalue": 0.2709075166118524,
+          "hc3_ci_95": [
+            -0.006433638037052557,
+            0.021910093374187724
+          ],
+          "grouped_binomial_or": 1.0610935306971563,
+          "grouped_binomial_pvalue": 0.4718762298414366,
+          "grouped_binomial_or_ci_95": [
+            0.902798614304157,
+            1.2471435634127253
+          ],
+          "pearson_overdispersion_phi": 1.903394709508001,
+          "quasi_binomial_se": 0.11371842934469292,
+          "quasi_binomial_t": 0.5214634904079053,
+          "quasi_binomial_pvalue": 0.6068230623088242,
+          "quasi_binomial_or_ci_95": [
+            0.8391185413283163,
+            1.3417883474545058
+          ],
+          "solomon_excluded": {
+            "sample_size": 28,
+            "baseline_r2": 0.213344522229016,
+            "augmented_r2": 0.23166302840762576,
+            "delta_r2": 0.01831850617860975,
+            "beta": 0.0032610412189465242,
+            "se": 0.004403755598670788,
+            "t": 0.7405136697256369,
+            "p": 0.4664813879501658
+          },
+          "lodyo_validation": {
+            "yearly_folds": {
+              "2023": {
+                "n_test": 10,
+                "rmse_baseline": 0.022861922749274084,
+                "rmse_augmented": 0.023589946125899316,
+                "lift_pct": -3.1844363425134414
+              },
+              "2024": {
+                "n_test": 12,
+                "rmse_baseline": 0.03279445318758788,
+                "rmse_augmented": 0.036138503466695705,
+                "lift_pct": -10.196999657166096
+              },
+              "2025": {
+                "n_test": 7,
+                "rmse_baseline": 0.022500614311127206,
+                "rmse_augmented": 0.019582601350729423,
+                "lift_pct": 12.968592412851333
+              }
+            },
+            "pooled_predictions_count": 29,
+            "pooled_rmse_baseline": 0.027339710002156955,
+            "pooled_rmse_augmented": 0.028720472516528848,
+            "pooled_rmse_lift_pct": -5.050391954643851
+          },
+          "boundary_peak_qc": {
+            "half_window_frames": 3,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.6779518936682181,
+            "median_relative_pos_all": 0.8266666666666667,
+            "mean_relative_pos_cohort": 0.7591122250727519,
+            "median_relative_pos_cohort": 0.8356164383561644
+          }
+        },
+        "9": {
+          "window_frames": 9,
+          "sample_count": 9,
+          "elapsed_time_s": 0.8,
+          "span_label": "0.80s (9 samples)",
+          "sample_size": 29,
+          "baseline_r2": 0.1497942122908965,
+          "augmented_r2": 0.2742886119514125,
+          "delta_r2": 0.12449439966051601,
+          "partial_f_stat": 4.11715406573218,
+          "partial_f_pvalue": 0.05368246009227391,
+          "standardized_beta": 0.009445773495236757,
+          "ols_se": 0.004655206684650596,
+          "ols_t": 2.0290771463234667,
+          "ols_pvalue": 0.05368246009227382,
+          "ols_ci_95": [
+            -0.00016210088529477334,
+            0.019053647875768288
+          ],
+          "hc3_se": 0.006421090112485005,
+          "hc3_t": 1.4710544984987262,
+          "hc3_pvalue": 0.15426739364019323,
+          "hc3_ci_95": [
+            -0.003806705152004975,
+            0.02269825214247849
+          ],
+          "grouped_binomial_or": 1.2122573489613317,
+          "grouped_binomial_pvalue": 0.04580057128264739,
+          "grouped_binomial_or_ci_95": [
+            1.0035941861628863,
+            1.4643048957163258
+          ],
+          "pearson_overdispersion_phi": 1.7119715589383417,
+          "quasi_binomial_se": 0.1261002689844571,
+          "quasi_binomial_t": 1.5264376577789793,
+          "quasi_binomial_pvalue": 0.1399729802165477,
+          "quasi_binomial_or_ci_95": [
+            0.9344716734378161,
+            1.57261896950218
+          ],
+          "solomon_excluded": {
+            "sample_size": 28,
+            "baseline_r2": 0.213344522229016,
+            "augmented_r2": 0.25253196880609174,
+            "delta_r2": 0.039187446577075735,
+            "beta": 0.004832248954605643,
+            "se": 0.004400562678377935,
+            "t": 1.0980979724135709,
+            "p": 0.2835247918318588
+          },
+          "lodyo_validation": {
+            "yearly_folds": {
+              "2023": {
+                "n_test": 10,
+                "rmse_baseline": 0.022861922749274084,
+                "rmse_augmented": 0.027219777066090082,
+                "lift_pct": -19.061626463392578
+              },
+              "2024": {
+                "n_test": 12,
+                "rmse_baseline": 0.03279445318758788,
+                "rmse_augmented": 0.03156841257146773,
+                "lift_pct": 3.7385609362261873
+              },
+              "2025": {
+                "n_test": 7,
+                "rmse_baseline": 0.022500614311127206,
+                "rmse_augmented": 0.017641425209837785,
+                "lift_pct": 21.595806381545824
+              }
+            },
+            "pooled_predictions_count": 29,
+            "pooled_rmse_baseline": 0.027339710002156955,
+            "pooled_rmse_augmented": 0.027257696089238503,
+            "pooled_rmse_lift_pct": 0.2999809175444068
+          },
+          "boundary_peak_qc": {
+            "half_window_frames": 4,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.7174087156932327,
+            "median_relative_pos_all": 0.8309859154929577,
+            "mean_relative_pos_cohort": 0.7652266062339912,
+            "median_relative_pos_cohort": 0.8356164383561644
+          }
+        },
+        "11": {
+          "window_frames": 11,
+          "sample_count": 11,
+          "elapsed_time_s": 1.0,
+          "span_label": "1.00s (11 samples, Sensitivity Analysis)",
+          "sample_size": 29,
+          "baseline_r2": 0.1497942122908965,
+          "augmented_r2": 0.3122327992566941,
+          "delta_r2": 0.1624385869657976,
+          "partial_f_stat": 5.668380351615784,
+          "partial_f_pvalue": 0.025558307898390486,
+          "standardized_beta": 0.010507976754114471,
+          "ols_se": 0.0044135658578727055,
+          "ols_t": 2.380836061474159,
+          "ols_pvalue": 0.025558307898390486,
+          "ols_ci_95": [
+            0.0013988245284004362,
+            0.019617128979828508
+          ],
+          "hc3_se": 0.005840225751471133,
+          "hc3_t": 1.7992415364196406,
+          "hc3_pvalue": 0.08456792766952843,
+          "hc3_ci_95": [
+            -0.0015456567739297496,
+            0.02256161028215869
+          ],
+          "grouped_binomial_or": 1.3005986669215974,
+          "grouped_binomial_pvalue": 0.007923383588098359,
+          "grouped_binomial_or_ci_95": [
+            1.0712464374850783,
+            1.5790548590942675
+          ],
+          "pearson_overdispersion_phi": 1.5917243516130373,
+          "quasi_binomial_se": 0.1248773379263774,
+          "quasi_binomial_t": 2.104662670143391,
+          "quasi_binomial_pvalue": 0.04597642878600183,
+          "quasi_binomial_or_ci_95": [
+            1.0051034920308095,
+            1.6829678792384344
+          ],
+          "solomon_excluded": {
+            "sample_size": 28,
+            "baseline_r2": 0.213344522229016,
+            "augmented_r2": 0.2721562511511847,
+            "delta_r2": 0.05881172892216868,
+            "beta": 0.005796763659098758,
+            "se": 0.0042521520013129805,
+            "t": 1.3632541022307838,
+            "p": 0.18599968721548488
+          },
+          "lodyo_validation": {
+            "yearly_folds": {
+              "2023": {
+                "n_test": 10,
+                "rmse_baseline": 0.022861922749274084,
+                "rmse_augmented": 0.02650362063282828,
+                "lift_pct": -15.929097143283055
+              },
+              "2024": {
+                "n_test": 12,
+                "rmse_baseline": 0.03279445318758788,
+                "rmse_augmented": 0.029585275820205613,
+                "lift_pct": 9.785732206069774
+              },
+              "2025": {
+                "n_test": 7,
+                "rmse_baseline": 0.022500614311127206,
+                "rmse_augmented": 0.01668127487674527,
+                "lift_pct": 25.863024688637527
+              }
+            },
+            "pooled_predictions_count": 29,
+            "pooled_rmse_baseline": 0.027339710002156955,
+            "pooled_rmse_augmented": 0.02591480480301669,
+            "pooled_rmse_lift_pct": 5.211851914405264
+          },
+          "boundary_peak_qc": {
+            "half_window_frames": 5,
+            "boundary_peaks_all_count": 1,
+            "boundary_peaks_all_pct": 0.8403361344537815,
+            "boundary_peaks_cohort_count": 1,
+            "boundary_peaks_cohort_pct": 3.0303030303030303,
+            "mean_relative_pos_all": 0.7631770198617291,
+            "median_relative_pos_all": 0.8378378378378378,
+            "mean_relative_pos_cohort": 0.7955542149359712,
+            "median_relative_pos_cohort": 0.8356164383561644
+          }
+        }
+      },
+      "rank_stability": {
+        "5": {
+          "spearman_vs_w7": 0.8591133004926107,
+          "spearman_vs_w11": 0.6640394088669949
+        },
+        "7": {
+          "spearman_vs_w7": 0.9999999999999998,
+          "spearman_vs_w11": 0.7857142857142855
+        },
+        "9": {
+          "spearman_vs_w7": 0.8990147783251231,
+          "spearman_vs_w11": 0.9389162561576353
+        },
+        "11": {
+          "spearman_vs_w7": 0.7857142857142855,
+          "spearman_vs_w11": 0.9999999999999998
+        }
+      }
+    },
+    "sensitivity_gradient": {
+      "method_name": "Sensitivity Method: Savitzky-Golay Coordinate Smoothing + Central Differences (np.gradient with v >= 1.5 yd/s speed mask)",
+      "window_results": {
+        "5": {
+          "window_frames": 5,
+          "sample_count": 5,
+          "elapsed_time_s": 0.4,
+          "span_label": "0.40s (5 samples)",
+          "sample_size": 29,
+          "baseline_r2": 0.1497942122908965,
+          "augmented_r2": 0.21791285087840506,
+          "delta_r2": 0.06811863858750855,
+          "partial_f_stat": 2.090364645342138,
+          "partial_f_pvalue": 0.1611638356986433,
+          "standardized_beta": 0.006900228575222148,
+          "ols_se": 0.00477257158886542,
+          "ols_t": 1.445809339208369,
+          "ols_pvalue": 0.16116383569864315,
+          "ols_ci_95": [
+            -0.0029498750623039678,
+            0.016750332212748263
+          ],
+          "hc3_se": 0.007686468066147921,
+          "hc3_t": 0.8977112135040981,
+          "hc3_pvalue": 0.3782573138964688,
+          "hc3_ci_95": [
+            -0.008963861810500288,
+            0.022764318960944586
+          ],
+          "grouped_binomial_or": 1.0654448541857267,
+          "grouped_binomial_pvalue": 0.47042991242652255,
+          "grouped_binomial_or_ci_95": [
+            0.8969543451159175,
+            1.265585861189112
+          ],
+          "pearson_overdispersion_phi": 1.910925303708311,
+          "quasi_binomial_se": 0.12141000381007769,
+          "quasi_binomial_t": 0.522135025277857,
+          "quasi_binomial_pvalue": 0.6063625453569781,
+          "quasi_binomial_or_ci_95": [
+            0.8292898748913656,
+            1.3688491463368566
+          ],
+          "solomon_excluded": {
+            "sample_size": 28,
+            "baseline_r2": 0.213344522229016,
+            "augmented_r2": 0.22121498468023804,
+            "delta_r2": 0.007870462451222027,
+            "beta": 0.0021196039617590668,
+            "se": 0.004396423010237172,
+            "t": 0.48212011374326813,
+            "p": 0.6342769066952056
+          },
+          "lodyo_validation": {
+            "yearly_folds": {
+              "2023": {
+                "n_test": 10,
+                "rmse_baseline": 0.022861922749274084,
+                "rmse_augmented": 0.024645679448240875,
+                "lift_pct": -7.802303937989774
+              },
+              "2024": {
+                "n_test": 12,
+                "rmse_baseline": 0.03279445318758788,
+                "rmse_augmented": 0.03723310268644187,
+                "lift_pct": -13.534756848862317
+              },
+              "2025": {
+                "n_test": 7,
+                "rmse_baseline": 0.022500614311127206,
+                "rmse_augmented": 0.02049598082507648,
+                "lift_pct": 8.9092389137988
+              }
+            },
+            "pooled_predictions_count": 29,
+            "pooled_rmse_baseline": 0.027339710002156955,
+            "pooled_rmse_augmented": 0.029740451375442796,
+            "pooled_rmse_lift_pct": -8.781151567066491
+          },
+          "boundary_peak_qc": {
+            "half_window_frames": 2,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.568093578670108,
+            "median_relative_pos_all": 0.6,
+            "mean_relative_pos_cohort": 0.648484430582632,
+            "median_relative_pos_cohort": 0.8227848101265823
+          }
+        },
+        "7": {
+          "window_frames": 7,
+          "sample_count": 7,
+          "elapsed_time_s": 0.6,
+          "span_label": "0.60s (7 samples, Frozen Primary Benchmark)",
+          "sample_size": 29,
+          "baseline_r2": 0.1497942122908965,
+          "augmented_r2": 0.22813711279525106,
+          "delta_r2": 0.07834290050435455,
+          "partial_f_stat": 2.4359632303525274,
+          "partial_f_pvalue": 0.1316717925232563,
+          "standardized_beta": 0.007443874719462795,
+          "ols_se": 0.0047693993816429175,
+          "ols_t": 1.5607572618291823,
+          "ols_pvalue": 0.1316717925232563,
+          "ols_ci_95": [
+            -0.0023996818041396124,
+            0.017287431243065202
+          ],
+          "hc3_se": 0.006476420938208958,
+          "hc3_t": 1.1493809297580007,
+          "hc3_pvalue": 0.2617246619388374,
+          "hc3_ci_95": [
+            -0.005922801139404293,
+            0.020810550578329885
+          ],
+          "grouped_binomial_or": 1.0401968623522204,
+          "grouped_binomial_pvalue": 0.6243363346579285,
+          "grouped_binomial_or_ci_95": [
+            0.8884099025511845,
+            1.2179169878006462
+          ],
+          "pearson_overdispersion_phi": 1.9328530536323738,
+          "quasi_binomial_se": 0.11188277526309837,
+          "quasi_binomial_t": 0.35224355018604936,
+          "quasi_binomial_pvalue": 0.7277299805664224,
+          "quasi_binomial_or_ci_95": [
+            0.8257157335212567,
+            1.3103898454655638
+          ],
+          "solomon_excluded": {
+            "sample_size": 28,
+            "baseline_r2": 0.213344522229016,
+            "augmented_r2": 0.23503743251099007,
+            "delta_r2": 0.021692910281974065,
+            "beta": 0.003556984664739352,
+            "se": 0.0044043239676852895,
+            "t": 0.8076119492655623,
+            "p": 0.427587913045439
+          },
+          "lodyo_validation": {
+            "yearly_folds": {
+              "2023": {
+                "n_test": 10,
+                "rmse_baseline": 0.022861922749274084,
+                "rmse_augmented": 0.022723355987104364,
+                "lift_pct": 0.6061028360972776
+              },
+              "2024": {
+                "n_test": 12,
+                "rmse_baseline": 0.03279445318758788,
+                "rmse_augmented": 0.03545922117370422,
+                "lift_pct": -8.125666773199637
+              },
+              "2025": {
+                "n_test": 7,
+                "rmse_baseline": 0.022500614311127206,
+                "rmse_augmented": 0.01991483068692791,
+                "lift_pct": 11.492057898706143
+              }
+            },
+            "pooled_predictions_count": 29,
+            "pooled_rmse_baseline": 0.027339710002156955,
+            "pooled_rmse_augmented": 0.028179222497985285,
+            "pooled_rmse_lift_pct": -3.0706708145847195
+          },
+          "boundary_peak_qc": {
+            "half_window_frames": 3,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.6591288911816005,
+            "median_relative_pos_all": 0.8243243243243243,
+            "mean_relative_pos_cohort": 0.7457196552369311,
+            "median_relative_pos_cohort": 0.8333333333333334
+          }
+        },
+        "9": {
+          "window_frames": 9,
+          "sample_count": 9,
+          "elapsed_time_s": 0.8,
+          "span_label": "0.80s (9 samples)",
+          "sample_size": 29,
+          "baseline_r2": 0.1497942122908965,
+          "augmented_r2": 0.2695918370021577,
+          "delta_r2": 0.11979762471126121,
+          "partial_f_stat": 3.9363511235549566,
+          "partial_f_pvalue": 0.05880300561693855,
+          "standardized_beta": 0.009298733917213628,
+          "ols_se": 0.0046868052231134,
+          "ols_t": 1.984023972525269,
+          "ols_pvalue": 0.05880300561693875,
+          "ols_ci_95": [
+            -0.00037435664140083105,
+            0.018971824475828087
+          ],
+          "hc3_se": 0.006326636365698842,
+          "hc3_t": 1.4697753086661696,
+          "hc3_pvalue": 0.1546110159537327,
+          "hc3_ci_95": [
+            -0.0037588017778957643,
+            0.02235626961232302
+          ],
+          "grouped_binomial_or": 1.1738645380551795,
+          "grouped_binomial_pvalue": 0.07341264026606689,
+          "grouped_binomial_or_ci_95": [
+            0.9849159491056045,
+            1.3990614680925963
+          ],
+          "pearson_overdispersion_phi": 1.7323232390039973,
+          "quasi_binomial_se": 0.11785181157868198,
+          "quasi_binomial_t": 1.3601940236617283,
+          "quasi_binomial_pvalue": 0.18640882812424997,
+          "quasi_binomial_or_ci_95": [
+            0.920412946626559,
+            1.4971083998263026
+          ],
+          "solomon_excluded": {
+            "sample_size": 28,
+            "baseline_r2": 0.213344522229016,
+            "augmented_r2": 0.2523837685264785,
+            "delta_r2": 0.03903924629746247,
+            "beta": 0.004793498339157683,
+            "se": 0.00437398522685973,
+            "t": 1.095910957751254,
+            "p": 0.2844608139659922
+          },
+          "lodyo_validation": {
+            "yearly_folds": {
+              "2023": {
+                "n_test": 10,
+                "rmse_baseline": 0.022861922749274084,
+                "rmse_augmented": 0.026309716734548967,
+                "lift_pct": -15.080944954134967
+              },
+              "2024": {
+                "n_test": 12,
+                "rmse_baseline": 0.03279445318758788,
+                "rmse_augmented": 0.03342610587442198,
+                "lift_pct": -1.926096109061426
+              },
+              "2025": {
+                "n_test": 7,
+                "rmse_baseline": 0.022500614311127206,
+                "rmse_augmented": 0.01848876296332137,
+                "lift_pct": 17.829963628245736
+              }
+            },
+            "pooled_predictions_count": 29,
+            "pooled_rmse_baseline": 0.027339710002156955,
+            "pooled_rmse_augmented": 0.027991690321788328,
+            "pooled_rmse_lift_pct": -2.3847375103098534
+          },
+          "boundary_peak_qc": {
+            "half_window_frames": 4,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.6743683037272866,
+            "median_relative_pos_all": 0.8243243243243243,
+            "mean_relative_pos_cohort": 0.7408813192946467,
+            "median_relative_pos_cohort": 0.8354430379746836
+          }
+        },
+        "11": {
+          "window_frames": 11,
+          "sample_count": 11,
+          "elapsed_time_s": 1.0,
+          "span_label": "1.00s (11 samples, Sensitivity Analysis)",
+          "sample_size": 29,
+          "baseline_r2": 0.1497942122908965,
+          "augmented_r2": 0.33802094914920333,
+          "delta_r2": 0.18822673685830682,
+          "partial_f_stat": 6.824145988900105,
+          "partial_f_pvalue": 0.015273172650871594,
+          "standardized_beta": 0.011378365980067182,
+          "ols_se": 0.004355677775180534,
+          "ols_t": 2.612306641437812,
+          "ols_pvalue": 0.015273172650871629,
+          "ols_ci_95": [
+            0.0023886888849569236,
+            0.02036804307517744
+          ],
+          "hc3_se": 0.005417930222338076,
+          "hc3_t": 2.100131510212938,
+          "hc3_pvalue": 0.046408896271084084,
+          "hc3_ci_95": [
+            0.0001963075871826217,
+            0.02256042437295174
+          ],
+          "grouped_binomial_or": 1.268220812010338,
+          "grouped_binomial_pvalue": 0.010568356754730744,
+          "grouped_binomial_or_ci_95": [
+            1.057019428033897,
+            1.5216220112508496
+          ],
+          "pearson_overdispersion_phi": 1.5920449663400122,
+          "quasi_binomial_se": 0.11726789538884627,
+          "quasi_binomial_t": 2.026257758188365,
+          "quasi_binomial_pvalue": 0.05399090349228208,
+          "quasi_binomial_or_ci_95": [
+            0.9955956698349728,
+            1.6154992199622185
+          ],
+          "solomon_excluded": {
+            "sample_size": 28,
+            "baseline_r2": 0.213344522229016,
+            "augmented_r2": 0.3000953869820052,
+            "delta_r2": 0.08675086475298921,
+            "beta": 0.0069619251247788954,
+            "se": 0.004123328651504389,
+            "t": 1.6884235318566831,
+            "p": 0.10484461294370909
+          },
+          "lodyo_validation": {
+            "yearly_folds": {
+              "2023": {
+                "n_test": 10,
+                "rmse_baseline": 0.022861922749274084,
+                "rmse_augmented": 0.0250773025111625,
+                "lift_pct": -9.69026002836424
+              },
+              "2024": {
+                "n_test": 12,
+                "rmse_baseline": 0.03279445318758788,
+                "rmse_augmented": 0.028065354444624803,
+                "lift_pct": 14.420422612056093
+              },
+              "2025": {
+                "n_test": 7,
+                "rmse_baseline": 0.022500614311127206,
+                "rmse_augmented": 0.01650370235441489,
+                "lift_pct": 26.652214351972916
+              }
+            },
+            "pooled_predictions_count": 29,
+            "pooled_rmse_baseline": 0.027339710002156955,
+            "pooled_rmse_augmented": 0.024668341985724065,
+            "pooled_rmse_lift_pct": 9.771018113294305
+          },
+          "boundary_peak_qc": {
+            "half_window_frames": 5,
+            "boundary_peaks_all_count": 0,
+            "boundary_peaks_all_pct": 0.0,
+            "boundary_peaks_cohort_count": 0,
+            "boundary_peaks_cohort_pct": 0.0,
+            "mean_relative_pos_all": 0.7261675633398715,
+            "median_relative_pos_all": 0.8333333333333334,
+            "mean_relative_pos_cohort": 0.7659195433834914,
+            "median_relative_pos_cohort": 0.8356164383561644
+          }
+        }
+      },
+      "rank_stability": {
+        "5": {
+          "spearman_vs_w7": 0.9068965517241377,
+          "spearman_vs_w11": 0.773399014778325
+        },
+        "7": {
+          "spearman_vs_w7": 0.9999999999999998,
+          "spearman_vs_w11": 0.8241379310344826
+        },
+        "9": {
+          "spearman_vs_w7": 0.9423645320197042,
+          "spearman_vs_w11": 0.9394088669950736
+        },
+        "11": {
+          "spearman_vs_w7": 0.8241379310344826,
+          "spearman_vs_w11": 0.9999999999999998
+        }
+      }
+    }
+  }
+}

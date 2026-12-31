@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter / IPython Checkpoints
+.ipynb_checkpoints/
+
+# Competition data (CC BY-NC 4.0) — never commit, never redistribute.
+# Download from the Kaggle competition page into data/ locally.
+/data/
+/data_chunks/
+
+# Raw large competition datasets (>50MB or raw tracking)
+data/combine_tracking.csv
+data/player_play.csv
+data/game_tracking_*.csv
+
+# Temporary files & logs
+*.log
+.DS_Store
+Thumbs.db

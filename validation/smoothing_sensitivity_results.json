@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "experiment": "smoothing_window_sensitivity",
+    "primary_specification": "Savitzky-Golay quadratic polynomial, w=11 (1.10s span)",
+    "windows_tested": [
+      5,
+      7,
+      9,
+      11
+    ],
+    "polynomial_order": 2,
+    "cohort_size": 29,
+    "total_attempts_audited": 119
+  },
+  "results_by_window": {
+    "5": {
+      "window_frames": 5,
+      "filter_span_seconds": 0.5,
+      "sample_size": 29,
+      "baseline_r2": 0.1497942122908965,
+      "baseline_adj_r2": 0.04776951776580396,
+      "augmented_r2": 0.21791285087840506,
+      "augmented_adj_r2": 0.08756499269147255,
+      "delta_r2": 0.06811863858750855,
+      "f_stat": 2.090364645342138,
+      "f_pvalue": 0.1611638356986433,
+      "beta": 0.006900228575222148,
+      "se_ols": 0.00477257158886542,
+      "t_ols": 1.445809339208369,
+      "p_ols": 0.16116383569864315,
+      "ci_95_ols": [
+        -0.0029498750623039678,
+        0.016750332212748263
+      ],
+      "se_hc3": 0.007686468066147921,
+      "t_hc3": 0.8977112135040981,
+      "p_hc3": 0.3693395296529889,
+      "ci_95_hc3": [
+        -0.008164972002745016,
+        0.02196542915318931
+      ],
+      "glm_odds_ratio": 1.0654448541857267,
+      "glm_pvalue": 0.47042991242652255,
+      "quasi_binomial_phi": 2.0872994549733996,
+      "quasi_binomial_se": 0.1268892986656348,
+      "quasi_binomial_pvalue": 0.6219143070071054,
+      "solomon_excluded_beta": 0.002256050220812367,
+      "solomon_excluded_pvalue": 0.6342769066952042,
+      "solomon_excluded_delta_r2": 0.00787046245122247,
+      "lodyo_aggregate_rmse_base": 0.027339710002156965,
+      "lodyo_aggregate_rmse_aug": 0.029740451375442796,
+      "lodyo_aggregate_lift_pct": -8.781151567066454,
+      "lodyo_by_year": {
+        "2023": {
+          "n": 10,
+          "baseline_rmse": 0.02286192274927409,
+          "augmented_rmse": 0.02464567944824089,
+          "lift_pct": -7.802303937989801
+        },
+        "2024": {
+          "n": 12,
+          "baseline_rmse": 0.03279445318758789,
+          "augmented_rmse": 0.03723310268644187,
+          "lift_pct": -13.534756848862267
+        },
+        "2025": {
+          "n": 7,
+          "baseline_rmse": 0.02250061431112723,
+          "augmented_rmse": 0.020495980825076473,
+          "lift_pct": 8.909238913798927
+        }
+      }
+    },
+    "7": {
+      "window_frames": 7,
+      "filter_span_seconds": 0.7,
+      "sample_size": 29,
+      "baseline_r2": 0.1497942122908965,
+      "baseline_adj_r2": 0.04776951776580396,
+      "augmented_r2": 0.22813711279525106,
+      "augmented_adj_r2": 0.09949329826112618,
+      "delta_r2": 0.07834290050435455,
+      "f_stat": 2.4359632303525274,
+      "f_pvalue": 0.1316717925232563,
+      "beta": 0.007443874719462795,
+      "se_ols": 0.0047693993816429175,
+      "t_ols": 1.5607572618291823,
+      "p_ols": 0.1316717925232563,
+      "ci_95_ols": [
+        -0.0023996818041396124,
+        0.017287431243065202
+      ],
+      "se_hc3": 0.006476420938208958,
+      "t_hc3": 1.1493809297580007,
+      "p_hc3": 0.25039894007432817,
+      "ci_95_hc3": [
+        -0.005249677068147868,
+        0.02013742650707346
+      ],
+      "glm_odds_ratio": 1.0401968623522204,
+      "glm_pvalue": 0.6243363346579285,
+      "quasi_binomial_phi": 2.098845057454221,
+      "quasi_binomial_se": 0.11658803995767632,
+      "quasi_binomial_pvalue": 0.7382813759888527,
+      "solomon_excluded_beta": 0.0036662083457482887,
+      "solomon_excluded_pvalue": 0.4275879130454395,
+      "solomon_excluded_delta_r2": 0.021692910281973954,
+      "lodyo_aggregate_rmse_base": 0.027339710002156965,
+      "lodyo_aggregate_rmse_aug": 0.028179222497985282,
+      "lodyo_aggregate_lift_pct": -3.070670814584658,
+      "lodyo_by_year": {
+        "2023": {
+          "n": 10,
+          "baseline_rmse": 0.02286192274927409,
+          "augmented_rmse": 0.022723355987104378,
+          "lift_pct": 0.6061028360972491
+        },
+        "2024": {
+          "n": 12,
+          "baseline_rmse": 0.03279445318758789,
+          "augmented_rmse": 0.03545922117370422,
+          "lift_pct": -8.125666773199598
+        },
+        "2025": {
+          "n": 7,
+          "baseline_rmse": 0.02250061431112723,
+          "augmented_rmse": 0.019914830686927867,
+          "lift_pct": 11.492057898706417
+        }
+      }
+    },
+    "9": {
+      "window_frames": 9,
+      "filter_span_seconds": 0.9,
+      "sample_size": 29,
+      "baseline_r2": 0.1497942122908965,
+      "baseline_adj_r2": 0.04776951776580396,
+      "augmented_r2": 0.2695918370021577,
+      "augmented_adj_r2": 0.14785714316918397,
+      "delta_r2": 0.11979762471126121,
+      "f_stat": 3.9363511235549566,
+      "f_pvalue": 0.05880300561693855,
+      "beta": 0.009298733917213628,
+      "se_ols": 0.0046868052231134,
+      "t_ols": 1.984023972525269,
+      "p_ols": 0.05880300561693875,
+      "ci_95_ols": [
+        -0.00037435664140083105,
+        0.018971824475828087
+      ],
+      "se_hc3": 0.006326636365698842,
+      "t_hc3": 1.4697753086661696,
+      "p_hc3": 0.1416226185637369,
+      "ci_95_hc3": [
+        -0.0031012455028374807,
+        0.02169871333726474
+      ],
+      "glm_odds_ratio": 1.1738645380551795,
+      "glm_pvalue": 0.07341264026606689,
+      "quasi_binomial_phi": 1.9760180619842194,
+      "quasi_binomial_se": 0.1258685566168286,
+      "quasi_binomial_pvalue": 0.21501576180329507,
+      "solomon_excluded_beta": 0.005085417826319178,
+      "solomon_excluded_pvalue": 0.2844608139659922,
+      "solomon_excluded_delta_r2": 0.039039246297462804,
+      "lodyo_aggregate_rmse_base": 0.027339710002156965,
+      "lodyo_aggregate_rmse_aug": 0.02799169032178833,
+      "lodyo_aggregate_lift_pct": -2.3847375103098334,
+      "lodyo_by_year": {
+        "2023": {
+          "n": 10,
+          "baseline_rmse": 0.02286192274927409,
+          "augmented_rmse": 0.02630971673454898,
+          "lift_pct": -15.080944954134992
+        },
+        "2024": {
+          "n": 12,
+          "baseline_rmse": 0.03279445318758789,
+          "augmented_rmse": 0.03342610587442197,
+          "lift_pct": -1.9260961090613586
+        },
+        "2025": {
+          "n": 7,
+          "baseline_rmse": 0.02250061431112723,
+          "augmented_rmse": 0.01848876296332137,
+          "lift_pct": 17.829963628245828
+        }
+      }
+    },
+    "11": {
+      "window_frames": 11,
+      "filter_span_seconds": 1.1,
+      "sample_size": 29,
+      "baseline_r2": 0.1497942122908965,
+      "baseline_adj_r2": 0.04776951776580396,
+      "augmented_r2": 0.33802094914920333,
+      "augmented_adj_r2": 0.22769110734073716,
+      "delta_r2": 0.18822673685830682,
+      "f_stat": 6.824145988900105,
+      "f_pvalue": 0.015273172650871594,
+      "beta": 0.011378365980067182,
+      "se_ols": 0.004355677775180534,
+      "t_ols": 2.612306641437812,
+      "p_ols": 0.015273172650871629,
+      "ci_95_ols": [
+        0.0023886888849569236,
+        0.02036804307517744
+      ],
+      "se_hc3": 0.005417930222338076,
+      "t_hc3": 2.100131510212938,
+      "p_hc3": 0.03571727413882938,
+      "ci_95_hc3": [
+        0.0007594178735334644,
+        0.021997314086600897
+      ],
+      "glm_odds_ratio": 1.268220812010338,
+      "glm_pvalue": 0.010568356754730744,
+      "quasi_binomial_phi": 1.8372722701202135,
+      "quasi_binomial_se": 0.12597611939656356,
+      "quasi_binomial_pvalue": 0.07142762462657237,
+      "solomon_excluded_beta": 0.007478364981545964,
+      "solomon_excluded_pvalue": 0.10484461294370918,
+      "solomon_excluded_delta_r2": 0.08675086475298932,
+      "lodyo_aggregate_rmse_base": 0.027339710002156965,
+      "lodyo_aggregate_rmse_aug": 0.024668341985724058,
+      "lodyo_aggregate_lift_pct": 9.771018113294362,
+      "lodyo_by_year": {
+        "2023": {
+          "n": 10,
+          "baseline_rmse": 0.02286192274927409,
+          "augmented_rmse": 0.025077302511162507,
+          "lift_pct": -9.690260028364236
+        },
+        "2024": {
+          "n": 12,
+          "baseline_rmse": 0.03279445318758789,
+          "augmented_rmse": 0.028065354444624786,
+          "lift_pct": 14.42042261205619
+        },
+        "2025": {
+          "n": 7,
+          "baseline_rmse": 0.02250061431112723,
+          "augmented_rmse": 0.016503702354414885,
+          "lift_pct": 26.652214351973015
+        }
+      }
+    }
+  },
+  "rank_stability": {
+    "5": {
+      "spearman_rho_vs_ref": 0.773399014778325,
+      "spearman_pvalue": 8.693309444709912e-07,
+      "pearson_r_vs_ref": 0.7388964477559561,
+      "top5_overlap_count": 3,
+      "top5_prospects": [
+        "Laiatu Latu",
+        "Javon Solomon",
+        "Barryn Sorrell",
+        "Chop Robinson",
+        "Javontae Jean-Baptiste"
+      ]
+    },
+    "7": {
+      "spearman_rho_vs_ref": 0.8241379310344826,
+      "spearman_pvalue": 3.922080806517704e-08,
+      "pearson_r_vs_ref": 0.8271095802559345,
+      "top5_overlap_count": 4,
+      "top5_prospects": [
+        "Laiatu Latu",
+        "Chop Robinson",
+        "Javon Solomon",
+        "Marshawn Kneeland",
+        "Cedric Johnson"
+      ]
+    },
+    "9": {
+      "spearman_rho_vs_ref": 0.9394088669950736,
+      "spearman_pvalue": 4.5026568816392256e-14,
+      "pearson_r_vs_ref": 0.9561621965559911,
+      "top5_overlap_count": 5,
+      "top5_prospects": [
+        "Javon Solomon",
+        "Chop Robinson",
+        "Laiatu Latu",
+        "Nick Hampton",
+        "Cedric Johnson"
+      ]
+    },
+    "11": {
+      "spearman_rho_vs_ref": 0.9999999999999998,
+      "spearman_pvalue": 8.376948343984943e-209,
+      "pearson_r_vs_ref": 1.0,
+      "top5_overlap_count": 5,
+      "top5_prospects": [
+        "Javon Solomon",
+        "Chop Robinson",
+        "Laiatu Latu",
+        "Cedric Johnson",
+        "Nick Hampton"
+      ]
+    }
+  }
+}

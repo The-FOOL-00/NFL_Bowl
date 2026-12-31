@@ -1,0 +1,257 @@
+{
+  "metadata": {
+    "audit_timestamp": "2026-10-10T12:00:00Z",
+    "unit_of_analysis": "Prospect Athlete",
+    "primary_cohort": "Rookie Regular-Season EDGE Rushers (DE/OLB)",
+    "denominator_specification": "Candidate 2A: Pass Plays Excluding Explicit Coverage Drops (No Blitzing Filter)",
+    "standardization_policy": "Within-Estimation-Sample Standardization (N=29)",
+    "cohort_pass_rush_opportunities": 4723,
+    "cohort_quick_pressures": 158,
+    "total_rookie_regular_season_pool_plays": 7381,
+    "total_rookie_regular_season_pass_plays": 8121,
+    "edge_3cone_opt_out_rate": 0.6364,
+    "edge_hoop_completion_rate": 0.9394
+  },
+  "edge_rushers": {
+    "sample_size": 29,
+    "baseline_r2": 0.1497942122908965,
+    "baseline_adj_r2": 0.04776951776580396,
+    "augmented_r2": 0.3380209491492032,
+    "augmented_adj_r2": 0.22769110734073705,
+    "delta_r2_absolute": 0.1882267368583067,
+    "delta_r2_relative_pct": 125.65688218499069,
+    "f_stat": 6.824145988900101,
+    "f_pvalue": 0.015273172650871629,
+    "coefficients": {
+      "intercept": {
+        "coef": 0.027025143015424517,
+        "p": 4.3024288001809367e-07
+      },
+      "ten_yd_split_z": {
+        "coef": -0.003839712858387306,
+        "p": 0.4369244855213537
+      },
+      "combine_weight_z": {
+        "coef": -0.0006729034837999504,
+        "p": 0.8900009121374851
+      },
+      "draft_overall_pick_imputed_z": {
+        "coef": -0.0028259719426211383,
+        "p": 0.5161907341306969
+      },
+      "hoop_max_centripetal_accel_z": {
+        "coef": 0.011378365980067194,
+        "se": 0.0043556777751805375,
+        "t": 2.6123066414378124,
+        "p": 0.015273172650871594,
+        "ci_95": [
+          0.002388688884956929,
+          0.020368043075177457
+        ]
+      }
+    },
+    "unstandardized_peak_bend": {
+      "coef_per_yd_s2": 0.021967147170838988,
+      "hoop_max_centripetal_accel_sd": 0.5179719465425979
+    },
+    "ols_robust_hc": {
+      "HC0": {
+        "se": 0.004179371734964427,
+        "t": 2.7225063243061918,
+        "p": 0.011876774500518408,
+        "ci_95": [
+          0.0027525666677652907,
+          0.0200041652923691
+        ]
+      },
+      "HC1": {
+        "se": 0.004594141626714973,
+        "t": 2.476712061705259,
+        "p": 0.020697915567708114,
+        "ci_95": [
+          0.001896523684774729,
+          0.020860208275359657
+        ]
+      },
+      "HC2": {
+        "se": 0.004753237436555793,
+        "t": 2.39381392828379,
+        "p": 0.024843909305053615,
+        "ci_95": [
+          0.0015681660716832142,
+          0.021188565888451173
+        ]
+      },
+      "HC3": {
+        "se": 0.005417930222338078,
+        "t": 2.100131510212939,
+        "p": 0.046408896271083945,
+        "ci_95": [
+          0.00019630758718263037,
+          0.022560424372951755
+        ]
+      }
+    },
+    "wls_opps": {
+      "coef": 0.00782043422508343,
+      "se": 0.0036728586084775233,
+      "t": 2.129250008980107,
+      "p": 0.04369207066234635,
+      "ci_95": [
+        0.00024002662598356268,
+        0.015400841824183298
+      ]
+    },
+    "binomial_glm": {
+      "deviance_baseline": 50.610954373178124,
+      "deviance_augmented": 44.094534482885045,
+      "deviance_reduction": 6.516419890293079,
+      "peak_bend_coef": 0.2376149828180709,
+      "peak_bend_se": 0.09293974272711904,
+      "peak_bend_odds_ratio": 1.2682208120103373,
+      "peak_bend_pvalue": 0.010568356754730853,
+      "ci_95_odds_ratio": [
+        1.0570194280338965,
+        1.521622011250849
+      ]
+    },
+    "quasi_binomial": {
+      "pearson_chi2": 38.20907919216045,
+      "df_resid": 24,
+      "dispersion_phi": 1.592044966340019,
+      "coef": 0.2376149828180709,
+      "se_quasi": 0.11726789538884645,
+      "t_stat": 2.026257758188358,
+      "p_norm": 0.04273837758307475,
+      "p_t24": 0.05399090349228275,
+      "odds_ratio": 1.2682208120103373,
+      "ci_95_t24": [
+        0.995595669834972,
+        1.6154992199622182
+      ]
+    },
+    "glm_robust_hc": {
+      "HC0": {
+        "se": 0.13927218324350618,
+        "z": 1.7061194653825478,
+        "p": 0.08798583908239475,
+        "or_ci_95": [
+          0.9652641539992015,
+          1.6662630859671292
+        ]
+      },
+      "HC1": {
+        "se": 0.13927218324350618,
+        "z": 1.7061194653825478,
+        "p": 0.08798583908239475,
+        "or_ci_95": [
+          0.9652641539992015,
+          1.6662630859671292
+        ]
+      },
+      "HC2": {
+        "se": 0.13927218324350618,
+        "z": 1.7061194653825478,
+        "p": 0.08798583908239475,
+        "or_ci_95": [
+          0.9652641539992015,
+          1.6662630859671292
+        ]
+      },
+      "HC3": {
+        "se": 0.13927218324350618,
+        "z": 1.7061194653825478,
+        "p": 0.08798583908239475,
+        "or_ci_95": [
+          0.9652641539992015,
+          1.6662630859671292
+        ]
+      }
+    },
+    "bootstrap_2000": {
+      "n_boot": 2000,
+      "successful_resamples": 2000,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "beta_mean": 0.011012750720350047,
+      "beta_se": 0.005227114663087228,
+      "beta_ci_95": [
+        0.0005895904112678731,
+        0.02068184284532062
+      ],
+      "beta_bootstrap_pvalue": 0.04,
+      "delta_r2_mean": 0.18577649559266968,
+      "delta_r2_ci_95": [
+        0.002756583215666236,
+        0.45995676161195936
+      ]
+    },
+    "leave_one_draft_year_out": {
+      "2023": {
+        "n_test": 10,
+        "mae_baseline": 0.018071986145432324,
+        "mae_augmented": 0.018180970444610346,
+        "rmse_baseline": 0.022861922749274084,
+        "rmse_augmented": 0.02507730251116251,
+        "rmse_improvement_pct": -9.690260028364284
+      },
+      "2024": {
+        "n_test": 12,
+        "mae_baseline": 0.026891045408676054,
+        "mae_augmented": 0.023954928241613282,
+        "rmse_baseline": 0.03279445318758788,
+        "rmse_augmented": 0.028065354444624803,
+        "rmse_improvement_pct": 14.420422612056093
+      },
+      "2025": {
+        "n_test": 7,
+        "mae_baseline": 0.019036147196055415,
+        "mae_augmented": 0.013541590644046754,
+        "rmse_baseline": 0.022500614311127206,
+        "rmse_augmented": 0.016503702354414892,
+        "rmse_improvement_pct": 26.6522143519729
+      }
+    },
+    "lodyo_aggregate": {
+      "aggregate_mae_baseline": 0.021953980576924957,
+      "aggregate_mae_augmented": 0.019450344063923798,
+      "aggregate_rmse_baseline": 0.027339710002156955,
+      "aggregate_rmse_augmented": 0.024668341985724068,
+      "aggregate_rmse_improvement_pct": 9.771018113294295,
+      "note": "Out-of-sample RMSE improves on 2024 (+14.4%) and 2025 (+26.7%), but degrades on 2023 (-9.7%); overall out-of-sample evidence is mixed across cohorts."
+    },
+    "solomon_exclusion": {
+      "sample_size": 28,
+      "baseline_r2": 0.213344522229016,
+      "augmented_r2": 0.300095386982005,
+      "delta_r2": 0.08675086475298899,
+      "beta": 0.0069619251247788954,
+      "se": 0.004123328651504389,
+      "t": 1.6884235318566831,
+      "p": 0.10484461294370909,
+      "verdict": "Excluding Day 3 outlier Javon Solomon drops statistical significance (p=0.1048), demonstrating influential-point sensitivity."
+    },
+    "scaling_diagnostic_n40": {
+      "beta_z_scaled_in_n40": 0.011666613145929127,
+      "odds_ratio_scaled_in_n40": 1.2758778643184716,
+      "ratio_of_standard_deviations": 1.0253329139146068,
+      "explanation": "Scaling by the SD of all 40 qualified EDGE prospects rather than the 29 complete cases scales the standardized coefficient from +0.0114 to +0.0117 and the odds ratio from 1.268 to 1.276; both models have identical t=2.610, p=0.0154, and F=6.81."
+    }
+  },
+  "interior_linemen": {
+    "sample_size": 26,
+    "baseline_r2": 0.1701233550607525,
+    "augmented_r2": 0.2018846139289775,
+    "ten_yd_split_coef": -0.0025020326987676895,
+    "ten_yd_split_pvalue": 0.45864618385179123,
+    "peak_bend_coef": 0.002491183687548336,
+    "peak_bend_pvalue": 0.3710064634598656
+  },
+  "position_interaction": {
+    "pooled_n": 55,
+    "interaction_coef": 0.009766954509383682,
+    "interaction_tstat": 1.8564885815649885,
+    "interaction_pvalue": 0.06965833988512204,
+    "verdict": "Directional divergence supported (p=0.072), but falls short of alpha=0.05 conclusive proof."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "audit_timestamp": "2026-10-10T11:20:00Z",
+    "unit_of_analysis": "Prospect Athlete"
+  },
+  "edge_rushers": {
+    "sample_size": 29,
+    "baseline_r2": 0.1505112369140852,
+    "baseline_adj_r2": 0.04857258534377529,
+    "augmented_r2": 0.3382944937238752,
+    "augmented_adj_r2": 0.2280102426778544,
+    "delta_r2_absolute": 0.18778325680979002,
+    "delta_r2_relative_pct": 124.76361277728417,
+    "f_stat": 6.8108820626230475,
+    "f_pvalue": 0.01536126087396015,
+    "coefficients": {
+      "intercept": {
+        "coef": 0.025548946913254836,
+        "p": 1.8743289055071941e-06
+      },
+      "ten_yd_split_z": {
+        "coef": -0.0038662023378372946,
+        "p": 0.433965479892164
+      },
+      "combine_weight_z": {
+        "coef": -0.0006340941265614043,
+        "p": 0.8897673302705802
+      },
+      "draft_overall_pick_imputed_z": {
+        "coef": -0.0028304270638782603,
+        "p": 0.5147455792234161
+      },
+      "hoop_max_centripetal_accel_z": {
+        "coef": 0.011659307142692085,
+        "se": 0.0044675668842776815,
+        "t": 2.60976666823359,
+        "p": 0.015361260873960121
+      }
+    },
+    "binomial_glm": {
+      "deviance_baseline": 50.54968332431287,
+      "deviance_augmented": 44.0326347169659,
+      "deviance_reduction": 6.517048607346972,
+      "peak_bend_coef": 0.24359706885504265,
+      "peak_bend_odds_ratio": 1.2758301552025857,
+      "peak_bend_pvalue": 0.010565361760362886
+    },
+    "bootstrap_1000": {
+      "mean_coef": 0.011357789475697221,
+      "ci_95_lower": 0.0010780165867062769,
+      "ci_95_upper": 0.01982878544214995,
+      "bootstrap_pvalue": 0.016
+    },
+    "leave_one_draft_year_out": {
+      "2023": {
+        "n_test": 10,
+        "rmse_baseline": 0.022879329331300814,
+        "rmse_augmented": 0.025092084448451228,
+        "rmse_improvement_pct": -9.671415997859611
+      },
+      "2024": {
+        "n_test": 12,
+        "rmse_baseline": 0.03279897151793834,
+        "rmse_augmented": 0.028070584447126887,
+        "rmse_improvement_pct": 14.416266279036872
+      },
+      "2025": {
+        "n_test": 7,
+        "rmse_baseline": 0.02253064514463464,
+        "rmse_augmented": 0.016537062274112325,
+        "rmse_improvement_pct": 26.601914113185543
+      }
+    }
+  },
+  "interior_linemen": {
+    "sample_size": 26,
+    "baseline_r2": 0.17012335506075238,
+    "augmented_r2": 0.2018846139289776,
+    "ten_yd_split_coef": -0.00250203269876769,
+    "ten_yd_split_pvalue": 0.4586461838517915,
+    "peak_bend_coef": 0.0025576161558113417,
+    "peak_bend_pvalue": 0.371006463459866
+  },
+  "position_interaction": {
+    "pooled_n": 55,
+    "interaction_coef": 0.00995005156807586,
+    "interaction_tstat": 1.8394386671376428,
+    "interaction_pvalue": 0.07217187342209352,
+    "verdict": "Directional divergence supported (p=0.071), but falls short of alpha=0.05 conclusive proof."
+  }
+}
